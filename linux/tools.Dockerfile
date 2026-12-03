@@ -4,7 +4,7 @@
 
 # To build yourself locally, override this location with a local image tag. See README.md for more detail
 
-ARG IMAGE_LOCATION=mcr.microsoft.com/azure-cloudshell:base.master.b9033135.20261026.1
+ARG IMAGE_LOCATION=mcr.microsoft.com/azure-cloudshell:base.master.68fecdc1.20261124.1
 
 # Copy from base build
 FROM ${IMAGE_LOCATION}
