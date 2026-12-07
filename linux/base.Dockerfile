@@ -15,6 +15,9 @@
 FROM mcr.microsoft.com/azurelinux/base/core:3.0
 LABEL org.opencontainers.image.source="https://github.com/Azure/CloudShell"
 
+ARG PIP_INDEX_URL=https://pypi.org/simple
+ARG NPM_CONFIG_REGISTRY=https://registry.npmjs.org/
+
 SHELL ["/bin/bash","-c"]
 COPY linux/tdnfinstall.sh .
 

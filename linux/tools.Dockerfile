@@ -11,6 +11,9 @@ FROM ${IMAGE_LOCATION}
 
 LABEL org.opencontainers.image.source="https://github.com/Azure/CloudShell"
 
+ARG PIP_INDEX_URL=https://pypi.org/simple
+ARG NPM_CONFIG_REGISTRY=https://registry.npmjs.org/
+
 RUN tdnf clean all && \
     tdnf repolist --refresh && \
     ACCEPT_EULA=Y tdnf update -y && \
@@ -41,6 +44,17 @@ RUN wget -nv -O Azure.Functions.Cli.zip `curl -fSsL https://api.github.com/repos
     && mv -v azure-functions-cli /opt \
     && ln -sf /opt/azure-functions-cli/func /usr/bin/func \
     && rm -r Azure.Functions.Cli.zip
+
+# Install the pinned upstream Copilot CLI binary; update the version and checksum together.
+RUN COPILOT_VERSION=1.0.122 \
+    && COPILOT_SHA256=c9ec5266742fda0c9f0bcdf7c68bb5a8cb85780ebbcbf58108f2070fd1f47de6 \
+    && COPILOT_INSTALL_DIR=$(mktemp -d) \
+    && curl -fSsL "https://github.com/github/copilot-cli/releases/download/v${COPILOT_VERSION}/copilot-linux-x64.tar.gz" \
+         -o "$COPILOT_INSTALL_DIR/copilot.tar.gz" \
+    && echo "$COPILOT_SHA256  $COPILOT_INSTALL_DIR/copilot.tar.gz" | sha256sum -c - \
+    && tar -xzf "$COPILOT_INSTALL_DIR/copilot.tar.gz" -C "$COPILOT_INSTALL_DIR" copilot \
+    && install -o root -g root -m 0755 "$COPILOT_INSTALL_DIR/copilot" /usr/local/bin/copilot \
+    && rm -rf "$COPILOT_INSTALL_DIR"
 
 # Conditionally update tools that were pre-installed in the base image.
 # Each check only installs when a newer version is available, keeping the
@@ -106,6 +120,7 @@ ENV CHECKPOINT_DISABLE=1 \
     POWERSHELL_UPDATECHECK=Off \
     GH_NO_UPDATE_NOTIFIER=1 \
     GH_NO_EXTENSION_UPDATE_NOTIFIER=1 \
+    COPILOT_AUTO_UPDATE=false \
     NPM_CONFIG_UPDATE_NOTIFIER=false \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     CLIMICROSOFT365_NOUPDATE=1 \
