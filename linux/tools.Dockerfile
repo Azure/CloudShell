@@ -10,6 +10,8 @@ ARG IMAGE_LOCATION=mcr.microsoft.com/azure-cloudshell:base.master.68fecdc1.20261
 FROM ${IMAGE_LOCATION}
 
 LABEL org.opencontainers.image.source="https://github.com/Azure/CloudShell"
+ARG PIP_INDEX_URL=https://pypi.org/simple
+ARG NPM_CONFIG_REGISTRY=https://registry.npmjs.org/
 
 RUN tdnf clean all && \
     tdnf repolist --refresh && \
