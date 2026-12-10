@@ -105,6 +105,18 @@ docker build \
    -f linux/tools.Dockerfile .
 ```
 
+Both Dockerfiles accept `PIP_INDEX_URL` (default `https://pypi.org/simple`) and
+`NPM_CONFIG_REGISTRY` (default `https://registry.npmjs.org/`) as build arguments.
+These configure pip and npm during the build without saving feed settings in the
+runtime image. For example:
+
+```bash
+docker build -t base_cloudshell -f linux/base.Dockerfile --build-arg PIP_INDEX_URL=https://packages.example.com/pypi/simple --build-arg NPM_CONFIG_REGISTRY=https://packages.example.com/npm/ .
+docker build -t tools_cloudshell -f linux/tools.Dockerfile --build-arg IMAGE_LOCATION=base_cloudshell --build-arg PIP_INDEX_URL=https://packages.example.com/pypi/simple --build-arg NPM_CONFIG_REGISTRY=https://packages.example.com/npm/ .
+```
+
+Base and Tools are independent builds: pass overrides to each build that needs them.
+
 ### Testing the images
 
 Running `bash` in the `tools.Dockerfile` based image:
