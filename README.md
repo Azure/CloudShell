@@ -78,6 +78,25 @@ changes to the tools.
 | Base  | Contains large, infrequently changing packages. Changes every 3-4 months. |
 | Tools | Contains frequently changing packages. Changes every 2-3 weeks            |
 
+### GitHub Copilot CLI
+
+The Tools image includes the upstream Linux x64 standalone
+[Copilot CLI 1.0.122 release](https://github.com/github/copilot-cli/releases/tag/v1.0.122).
+The download is SHA-256 verified and installed as a root-owned executable at
+`/usr/local/bin/copilot`, not in a user's home or a writable npm prefix. Update the version
+and checksum together in `linux/tools.Dockerfile`.
+
+`COPILOT_AUTO_UPDATE=false` disables automatic CLI downloads, cached-version handoff, and
+startup plugin updates, as described by `copilot help environment`. Cloud Shell manages the
+bundled version through image updates. This is a default, not an enforced restriction on
+users installing their own tools.
+
+Configuration and runtime state use the user's `~/.copilot` directory by default; the image
+does not set `COPILOT_HOME` or create shared credentials. On headless Linux without an
+available credential store, Copilot can prompt to save a token in plaintext in
+`~/.copilot/config.json`; see
+[Copilot authentication](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli).
+
 
 ## Building and Testing the image
 
