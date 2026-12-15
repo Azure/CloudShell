@@ -34,6 +34,18 @@ RUN az aks install-cli \
     && chmod +x /usr/local/bin/kubectl \
     && chmod +x /usr/local/bin/kubelogin
 
+# TODO: Move primary RootlessKit install here from base.Dockerfile
+ARG ROOTLESSKIT_VERSION=v3.4.0
+ARG ROOTLESSKIT_SHA256=1a0a0f65c557f0a4af408e2843b9d6ffbef7a14b31b97e8a0d1c42a8339a736a
+RUN mkdir -p /opt/rootlesskit-install \
+    && cd /opt/rootlesskit-install \
+    && curl -fSLO "https://github.com/rootless-containers/rootlesskit/releases/download/${ROOTLESSKIT_VERSION}/rootlesskit-x86_64.tar.gz" \
+    && echo "${ROOTLESSKIT_SHA256}  rootlesskit-x86_64.tar.gz" | sha256sum -c - \
+    && tar -xf rootlesskit-x86_64.tar.gz \
+    && install -m 755 rootlesskit rootlesskit-docker-proxy /usr/bin/ \
+    && cd / \
+    && rm -rf /opt/rootlesskit-install
+
 # Install azure-functions-core-tools
 RUN wget -nv -O Azure.Functions.Cli.zip `curl -fSsL https://api.github.com/repos/Azure/azure-functions-core-tools/releases/latest | grep "url.*linux-x64" | grep -v "sha2" | cut -d '"' -f4` \
     && unzip -d azure-functions-cli Azure.Functions.Cli.zip \
