@@ -49,6 +49,15 @@ Packages included with Cloud Shell must be actively maintained and regularly upd
 
 It is crucial to ensure that any installed package does not significantly increase the Cloud Shell image size. The current Cloud Shell image is approximately 8GB, and ongoing efforts aim to reduce this size. Larger image sizes can lead to longer load times, impacting the overall user experience. Therefore, unless a package is essential for Cloud Shell users—such as the Azure CLI—we recommend that most packages should not exceed 25MB in size.
 
+## Maintaining image dependencies
+
+RootlessKit `v3.4.0` uses checksum-verified upstream binaries built with Go
+`1.26.11`. The tools layer replaces both RootlessKit binaries from cached base
+images and also supports local base images supplied through `IMAGE_LOCATION`.
+Image tests check the installed binaries' hashes and embedded Go versions.
+Updating the OS Go package does not update Go embedded in downloaded executables;
+those require independent upstream binary updates.
+
 ## Exceptions
 
 If a package does not meet all the principles outlined above but is still considered essential, please initiate a discussion within the relevant GitHub repository. Ensure that your proposal includes a thorough justification, detailing the critical need for the package and addressing any potential concerns related to the principles it does not satisfy.

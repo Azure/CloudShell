@@ -221,10 +221,9 @@ RUN curl -fsSL https://aka.ms/install-azd.sh | bash && \
   # Install rootless kit
   TMP_DIR=$(mktemp -d) && \
   pushd $TMP_DIR && \
-  ROOTLESSKIT_VERSION=v3.0.0 && \
-  curl -LO https://github.com/rootless-containers/rootlesskit/releases/download/${ROOTLESSKIT_VERSION}/rootlesskit-x86_64.tar.gz && \
-  curl -LO https://github.com/rootless-containers/rootlesskit/releases/download/${ROOTLESSKIT_VERSION}/SHA256SUMS && \
-  sha256sum -c SHA256SUMS --ignore-missing && \
+  ROOTLESSKIT_VERSION=v3.4.0 && \
+  curl -fSLO https://github.com/rootless-containers/rootlesskit/releases/download/${ROOTLESSKIT_VERSION}/rootlesskit-x86_64.tar.gz && \
+  echo "1a0a0f65c557f0a4af408e2843b9d6ffbef7a14b31b97e8a0d1c42a8339a736a  rootlesskit-x86_64.tar.gz" | sha256sum -c - && \
   tar -xf rootlesskit-x86_64.tar.gz && \
   cp rootlesskit rootlesskit-docker-proxy /usr/bin/ && \
   popd && \
