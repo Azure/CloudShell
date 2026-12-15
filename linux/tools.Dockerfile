@@ -34,7 +34,7 @@ RUN az aks install-cli \
     && chmod +x /usr/local/bin/kubectl \
     && chmod +x /usr/local/bin/kubelogin
 
-# TODO: Remove RootlessKit from base.Dockerfile once all consumers use the tools image.
+# TODO: Move primary RootlessKit install here from base.Dockerfile
 ARG ROOTLESSKIT_VERSION=v3.4.0
 ARG ROOTLESSKIT_SHA256=1a0a0f65c557f0a4af408e2843b9d6ffbef7a14b31b97e8a0d1c42a8339a736a
 RUN mkdir -p /opt/rootlesskit-install \
