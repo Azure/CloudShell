@@ -195,7 +195,6 @@ Describe "PowerShell Modules" {
     It "Microsoft.Graph.Users PowerShell Module" {
 
         (Get-Command -Name Get-MgUser -ErrorAction Stop).ModuleName | Should-Be "Microsoft.Graph.Users"
-
     }
 
     It "Microsoft.PowerShell.SecretManagement PowerShell Module" {
