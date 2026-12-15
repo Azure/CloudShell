@@ -192,8 +192,10 @@ Describe "PowerShell Modules" {
         (Get-Command * -Module MicrosoftTeams).Count -ge 1 | Should-BeTrue
     }
 
-    It "Discovers Get-MgUser from Microsoft.Graph.Users" {
+    It "Microsoft.Graph.Users PowerShell Module" {
+
         (Get-Command -Name Get-MgUser -ErrorAction Stop).ModuleName | Should-Be "Microsoft.Graph.Users"
+
     }
 
     It "Microsoft.PowerShell.SecretManagement PowerShell Module" {
