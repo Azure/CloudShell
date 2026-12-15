@@ -34,10 +34,13 @@ RUN az aks install-cli \
     && chmod +x /usr/local/bin/kubectl \
     && chmod +x /usr/local/bin/kubelogin
 
+# TODO: Remove RootlessKit from base.Dockerfile once all consumers use the tools image.
+ARG ROOTLESSKIT_VERSION=v3.4.0
+ARG ROOTLESSKIT_SHA256=1a0a0f65c557f0a4af408e2843b9d6ffbef7a14b31b97e8a0d1c42a8339a736a
 RUN mkdir -p /opt/rootlesskit-install \
     && cd /opt/rootlesskit-install \
-    && curl -fSLO https://github.com/rootless-containers/rootlesskit/releases/download/v3.4.0/rootlesskit-x86_64.tar.gz \
-    && echo "1a0a0f65c557f0a4af408e2843b9d6ffbef7a14b31b97e8a0d1c42a8339a736a  rootlesskit-x86_64.tar.gz" | sha256sum -c - \
+    && curl -fSLO "https://github.com/rootless-containers/rootlesskit/releases/download/${ROOTLESSKIT_VERSION}/rootlesskit-x86_64.tar.gz" \
+    && echo "${ROOTLESSKIT_SHA256}  rootlesskit-x86_64.tar.gz" | sha256sum -c - \
     && tar -xf rootlesskit-x86_64.tar.gz \
     && install -m 755 rootlesskit rootlesskit-docker-proxy /usr/bin/ \
     && cd / \
