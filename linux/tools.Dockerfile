@@ -34,7 +34,6 @@ RUN az aks install-cli \
     && chmod +x /usr/local/bin/kubectl \
     && chmod +x /usr/local/bin/kubelogin
 
-# Refresh both RootlessKit binaries even when building from a cached base image.
 RUN mkdir -p /opt/rootlesskit-install \
     && cd /opt/rootlesskit-install \
     && curl -fSLO https://github.com/rootless-containers/rootlesskit/releases/download/v3.4.0/rootlesskit-x86_64.tar.gz \

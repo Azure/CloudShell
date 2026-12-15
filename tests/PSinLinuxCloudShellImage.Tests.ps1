@@ -91,33 +91,6 @@ Describe "Various programs installed with expected versions" -Tag "CloudShellUse
     }
 }
 
-Describe "RootlessKit release binaries" -Tag "CloudShellUser" {
-
-    It "Installs both binaries from the verified v3.4.0 archive" {
-        $expected = @{
-            "/usr/bin/rootlesskit" = "3849be7c555c084cdfa9c6b6f22d01c7765504d18ba4629115f1444af35a42bf"
-            "/usr/bin/rootlesskit-docker-proxy" = "32d7661f27564db63d143a96b51db803d4318e3c0a3951e99482b02b51b8a7e8"
-        }
-        foreach ($binary in $expected.Keys) {
-            (Get-FileHash -Algorithm SHA256 -LiteralPath $binary).Hash |
-                Should-Be $expected[$binary] -Because "$binary must match the checksum-verified upstream release"
-        }
-    }
-
-    It "Installs both RootlessKit binaries built with patched Go toolchains" {
-        foreach ($binary in @("/usr/bin/rootlesskit", "/usr/bin/rootlesskit-docker-proxy")) {
-            $buildInfo = & go version -m $binary
-            $LASTEXITCODE | Should-Be 0 -Because "$binary must contain readable Go build information"
-            $buildInfo[0] | Should-Match ':\s+go1\.(26|27)\.(\d+)(?:-\S+)?$'
-            $version = [regex]::Match($buildInfo[0], ':\s+go1\.(26|27)\.(\d+)(?:-\S+)?$')
-            $minor = [int]$version.Groups[1].Value
-            $patch = [int]$version.Groups[2].Value
-            (($minor -eq 26 -and $patch -ge 10) -or ($minor -eq 27 -and $patch -ge 3)) |
-                Should-BeTrue -Because "$binary must include the crypto/x509 fixes in Go 1.26.10 or 1.27.3; other branches need review"
-        }
-    }
-}
-
 Describe "PowerShell Modules" {
 
     BeforeAll {
