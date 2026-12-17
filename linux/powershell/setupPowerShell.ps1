@@ -109,6 +109,7 @@ try {
 
         # MS Graph packages
         PowerShellGet\Install-Module -Name Microsoft.Graph.Authentication @prodAllUsers
+        PowerShellGet\Install-Module -Name Microsoft.Graph.Users @prodAllUsers
         PowerShellGet\Install-Module -Name Microsoft.Graph.Users.Actions @prodAllUsers
         PowerShellGet\Install-Module -Name Microsoft.Graph.Users.Functions @prodAllUsers
         PowerShellGet\Install-Module -Name Microsoft.Graph.Groups @prodAllUsers

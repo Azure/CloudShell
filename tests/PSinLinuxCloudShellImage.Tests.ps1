@@ -192,6 +192,11 @@ Describe "PowerShell Modules" {
         (Get-Command * -Module MicrosoftTeams).Count -ge 1 | Should-BeTrue
     }
 
+    It "Microsoft.Graph.Users PowerShell Module" {
+
+        (Get-Command -Name Get-MgUser -ErrorAction Stop).ModuleName | Should-Be "Microsoft.Graph.Users"
+    }
+
     It "Microsoft.PowerShell.SecretManagement PowerShell Module" {
 
         $module = Get-Module -Name 'Microsoft.PowerShell.SecretManagement' -ListAvailable
